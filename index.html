@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Smart Study Assistant</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="ambient"></div>
+    <div class="app-shell">
+      <aside class="sidebar glass">
+        <a class="brand" href="#home" data-view="home" aria-label="Smart Study Assistant home">
+          <span class="brand-mark">S</span>
+          <span>
+            <strong>Smart Study</strong>
+            <small>Assistant</small>
+          </span>
+        </a>
+        <nav class="nav" aria-label="Primary navigation">
+          <button class="nav-item active" data-view="home" type="button">
+            <span data-lucide="home"></span> Home
+          </button>
+          <button class="nav-item" data-view="upload" type="button">
+            <span data-lucide="upload-cloud"></span> Upload
+          </button>
+          <button class="nav-item" data-view="summary" type="button">
+            <span data-lucide="sparkles"></span> Summary
+          </button>
+          <button class="nav-item" data-view="quiz" type="button">
+            <span data-lucide="list-checks"></span> Quiz
+          </button>
+          <button class="nav-item" data-view="flashcards" type="button">
+            <span data-lucide="copy"></span> Flashcards
+          </button>
+          <button class="nav-item" data-view="study-room" type="button">
+            <span data-lucide="box"></span> Study Room
+          </button>
+          <button class="nav-item" data-view="progress" type="button">
+            <span data-lucide="chart-no-axes-combined"></span> Progress
+          </button>
+        </nav>
+        <div class="focus-panel">
+          <span class="mini-label">Focus session</span>
+          <strong id="focusTime">25:00</strong>
+          <button class="icon-button" id="timerToggle" type="button" aria-label="Start focus timer">
+            <span data-lucide="play"></span>
+          </button>
+        </div>
+      </aside>
+
+      <main class="workspace">
+        <header class="topbar glass">
+          <div>
+            <span class="mini-label">Today</span>
+            <h1>Study smarter, revise calmer.</h1>
+          </div>
+          <div class="top-actions">
+            <button class="soft-button" type="button" data-view-target="upload">
+              <span data-lucide="file-plus-2"></span> Add notes
+            </button>
+            <button class="gold-button" type="button" data-view-target="study-room">
+              <span data-lucide="orbit"></span> 3D room
+            </button>
+          </div>
+        </header>
+
+        <section class="view active" id="home">
+          <div class="hero-grid">
+            <div class="hero-copy">
+              <span class="pill"><span data-lucide="graduation-cap"></span> AI learning desk</span>
+              <h2>Turn long notes into clear summaries, quizzes, flashcards, and a daily plan.</h2>
+              <p>Upload class material or ask a question. The assistant extracts the important ideas and keeps revision light, structured, and focused.</p>
+              <div class="hero-actions">
+                <button class="gold-button" type="button" data-view-target="upload">
+                  <span data-lucide="upload"></span> Start studying
+                </button>
+                <button class="soft-button" type="button" data-view-target="summary">
+                  <span data-lucide="wand-sparkles"></span> See output
+                </button>
+              </div>
+            </div>
+            <div class="scene-panel glass">
+              <canvas id="studyScene" aria-label="Animated 3D study room"></canvas>
+              <div class="scene-stats">
+                <span><strong>92%</strong> clarity</span>
+                <span><strong>18</strong> cards</span>
+                <span><strong>4</strong> quizzes</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="feature-grid">
+            <article class="glass feature-card">
+              <span data-lucide="book-open-check"></span>
+              <h3>Short summaries</h3>
+              <p>Clean key points from lessons, PDFs, screenshots, or typed questions.</p>
+            </article>
+            <article class="glass feature-card">
+              <span data-lucide="brain"></span>
+              <h3>Easy explanations</h3>
+              <p>Hard concepts become simple, student-friendly explanations.</p>
+            </article>
+            <article class="glass feature-card">
+              <span data-lucide="layers-3"></span>
+              <h3>Flashcards</h3>
+              <p>Review important terms quickly with flip-ready cards.</p>
+            </article>
+            <article class="glass feature-card">
+              <span data-lucide="calendar-check"></span>
+              <h3>Study plans</h3>
+              <p>Daily revision blocks keep learning steady without pressure.</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="view" id="upload">
+          <div class="two-column">
+            <div class="glass upload-card">
+              <span class="mini-label">Upload</span>
+              <h2>Drop notes, PDFs, screenshots, or paste a question.</h2>
+              <label class="drop-zone" for="fileInput">
+                <span data-lucide="cloud-upload"></span>
+                <strong>Choose study material</strong>
+                <small id="fileName">PDF, image, text file, or class notes</small>
+              </label>
+              <input id="fileInput" type="file" accept=".pdf,.txt,.md,.png,.jpg,.jpeg" />
+              <textarea id="questionInput" placeholder="Ask anything from your lesson, or paste notes here...">Explain photosynthesis in simple words and make quiz questions for revision.</textarea>
+              <button class="gold-button wide" id="generateBtn" type="button">
+                <span data-lucide="sparkles"></span> Generate study kit
+              </button>
+            </div>
+            <div class="glass insight-card">
+              <span class="mini-label">AI kit</span>
+              <div class="kit-list">
+                <div><span data-lucide="scroll-text"></span><strong>Summary</strong><small>5 focused bullets</small></div>
+                <div><span data-lucide="message-circle-question"></span><strong>Quiz</strong><small>Instant practice</small></div>
+                <div><span data-lucide="copy"></span><strong>Flashcards</strong><small>Recall training</small></div>
+                <div><span data-lucide="calendar-days"></span><strong>Daily plan</strong><small>Stress-free revision</small></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="view" id="summary">
+          <div class="section-heading">
+            <div>
+              <span class="mini-label">Summary</span>
+              <h2>Important points, cleaned up.</h2>
+            </div>
+            <button class="soft-button" id="askAnotherBtn" type="button">
+              <span data-lucide="message-circle-plus"></span> Ask another
+            </button>
+          </div>
+          <div class="summary-layout">
+            <article class="glass summary-card">
+              <h3 id="summaryTitle">Photosynthesis made easy</h3>
+              <ul id="summaryList"></ul>
+            </article>
+            <article class="glass explain-card">
+              <h3>Answer</h3>
+              <p id="easyExplanation"></p>
+            </article>
+          </div>
+        </section>
+
+        <section class="view" id="quiz">
+          <div class="section-heading">
+            <span class="mini-label">Quiz</span>
+            <h2>Practice without overthinking.</h2>
+          </div>
+          <div class="glass quiz-card">
+            <div class="quiz-top">
+              <span id="quizCount">Question 1 of 3</span>
+              <strong id="quizScore">Score 0</strong>
+            </div>
+            <h3 id="quizQuestion"></h3>
+            <div id="quizOptions" class="quiz-options"></div>
+            <button class="soft-button" id="nextQuiz" type="button">
+              <span data-lucide="arrow-right"></span> Next
+            </button>
+          </div>
+        </section>
+
+        <section class="view" id="flashcards">
+          <div class="section-heading">
+            <span class="mini-label">Flashcards</span>
+            <h2>Flip, recall, repeat.</h2>
+          </div>
+          <div id="flashcardGrid" class="flashcard-grid"></div>
+        </section>
+
+        <section class="view" id="study-room">
+          <div class="study-room-layout">
+            <div class="scene-panel full glass">
+              <canvas id="roomScene" aria-label="Large animated 3D study room"></canvas>
+            </div>
+            <aside class="glass room-controls">
+              <span class="mini-label">Study Room</span>
+              <h2>Pick a calm mode.</h2>
+              <button class="mode active" data-mode="focus" type="button"><span data-lucide="lamp-desk"></span> Focus</button>
+              <button class="mode" data-mode="revision" type="button"><span data-lucide="refresh-cw"></span> Revision</button>
+              <button class="mode" data-mode="exam" type="button"><span data-lucide="timer"></span> Exam prep</button>
+              <div class="room-note">
+                <strong id="roomModeTitle">Focus mode</strong>
+                <p id="roomModeText">A warm desk, soft light, and a clear target for the next 25 minutes.</p>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <section class="view" id="progress">
+          <div class="section-heading">
+            <span class="mini-label">Progress</span>
+            <h2>Your revision rhythm.</h2>
+          </div>
+          <div class="progress-grid">
+            <article class="glass progress-card">
+              <span data-lucide="flame"></span>
+              <strong>7 days</strong>
+              <small>Study streak</small>
+            </article>
+            <article class="glass progress-card">
+              <span data-lucide="target"></span>
+              <strong>84%</strong>
+              <small>Weekly target</small>
+            </article>
+            <article class="glass progress-card">
+              <span data-lucide="badge-check"></span>
+              <strong>32</strong>
+              <small>Cards mastered</small>
+            </article>
+          </div>
+          <div class="glass plan-card">
+            <h3>Daily plan</h3>
+            <div id="studyPlan" class="plan-list"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+    <script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
